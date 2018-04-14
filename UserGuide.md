@@ -1,4 +1,5 @@
 # 用户手册
+在阅读该用户手册前建议先了解 [SOFARPC](https://github.com/alipay/sofa-rpc)
 
 ## 服务发现和引用
 在 XML 中配置如下，就能够发布和引用 SOFARPC 服务：
