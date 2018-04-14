@@ -181,6 +181,7 @@ rpc.aft.degrade.max.ip.count=2
 rpc.aft.regulation.effective=true
 ```
 自动故障剔除的配置参数意义如下
+
 | 属性 | 对应 SOFAPRC API 属性 | 描述 | 默认值 |
 | :--- | :--- | :--- | :--- |
 |rpc.aft.time.window| timeWindow | 时间窗口大小：对统计信息计算的周期。 | 10s |
