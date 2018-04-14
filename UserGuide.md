@@ -183,15 +183,15 @@ rpc.aft.regulation.effective=true
 ```
 自动故障剔除的配置参数意义如下
 
-| 属性 | 对应 SOFAPRC API 属性 | 描述 | 默认值 |
-| :--- | :--- | :--- | :--- |
-|rpc.aft.time.window| timeWindow | 时间窗口大小：对统计信息计算的周期。 | 10s |
-|rpc.aft.least.window.count| leastWindowCount | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
-|rpc.aft.least.window.exception.rate.multiple| leastWindowExceptionRateMultiple | 时间窗口内异常率与服务平均异常率的降级比值：在对统计信息进行计算的时候，会计算出该服务所有有效调用ip的平均异常率，如果某个ip的异常率大于等于了这个最低比值，则会被降级。 | 6倍 |
-|rpc.aft.weight.degrade.rate| weightDegradeRate | 降级比率：地址在进行权重降级时的降级比率。 | 1/20 |
-|rpc.aft.weight.recover.rate| weightRecoverRate | 恢复比率：地址在进行权重恢复时的恢复比率。 | 2倍 |
-|rpc.aft.degrade.effective| degradeEffective | 降级开关：如果应用打开了这个开关，则会对符合降级的地址进行降级，否则只会进行日志打印。 | false(关闭) |
-|rpc.aft.degrade.least.weight| degradeLeastWeight | 降级最小权重：地址权重被降级后的值如果小于这个最小权重，则会以该最小权重作为降级后的值。 | 0 |
-|rpc.aft.degrade.max.ip.count| degradeMaxIpCount | 降级的最大ip数：同一个服务被降级的ip数不能超过该值。 | 2 |
-|rpc.aft.regulation.effective| regulationEffective | 全局开关：如果应用打开了这个开关，则会开启整个单点故障自动剔除摘除功能，否则完全不进入该功能的逻辑。 | false(关闭) |
+| 属性 | 描述 | 默认值 |
+| :--- | :--- | :--- |
+|rpc.aft.time.window | 时间窗口大小：对统计信息计算的周期。 | 10s |
+|rpc.aft.least.window.count | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
+|rpc.aft.least.window.exception.rate.multiple | 时间窗口内异常率与服务平均异常率的降级比值：在对统计信息进行计算的时候，会计算出该服务所有有效调用ip的平均异常率，如果某个ip的异常率大于等于了这个最低比值，则会被降级。 | 6倍 |
+|rpc.aft.weight.degrade.rate | 降级比率：地址在进行权重降级时的降级比率。 | 1/20 |
+|rpc.aft.weight.recover.rate | 恢复比率：地址在进行权重恢复时的恢复比率。 | 2倍 |
+|rpc.aft.degrade.effective | 降级开关：如果应用打开了这个开关，则会对符合降级的地址进行降级，否则只会进行日志打印。 | false(关闭) |
+|rpc.aft.degrade.least.weight | 降级最小权重：地址权重被降级后的值如果小于这个最小权重，则会以该最小权重作为降级后的值。 | 0 |
+|rpc.aft.degrade.max.ip.count | 降级的最大ip数：同一个服务被降级的ip数不能超过该值。 | 2 |
+|rpc.aft.regulation.effective | 全局开关：如果应用打开了这个开关，则会开启整个单点故障自动剔除摘除功能，否则完全不进入该功能的逻辑。 | false(关闭) |
 
