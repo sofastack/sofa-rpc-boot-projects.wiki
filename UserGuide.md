@@ -248,6 +248,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 其它配置还包括 filter ， thread-pool-ref ,  warm-up-weight , warm-up-time , callback-ref , type ,  generic-interface 等和具体功能相关，已在本文档其它部分有讲解。
 
 ### application.properties 配置
+
 | 属性 | 描述 | 默认值 |
 | :--- | :--- | :--- |
 
