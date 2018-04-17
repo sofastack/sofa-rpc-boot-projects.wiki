@@ -23,14 +23,19 @@
     <version>2.3.0</version>
 </parent>
 ```
-4. 引入 RPC Starter。
+4. 配置 application.properties 。
+application.properties 是 SOFABoot 工程中的配置文件。这里需要配置一个必不可少的配置项，即应用名。
+```
+spring.application.name=AppName
+```
+5. 引入 RPC Starter。
 ```xml
 <dependency>
      <groupId>com.alipay.sofa</groupId>
      <artifactId>rpc-sofa-boot-starter</artifactId>
 </dependency>
 ```
-5. 声明 SOFABoot 的 xsd 文件
+6. 声明 SOFABoot 的 xsd 文件
   在要使用的 XML 配置文件中将头部 xsd 文件的声明设置为如下。这样就能够使用 SOFABoot 定义的 XML 元素进行开发。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
