@@ -252,15 +252,24 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 | :--- | :--- | :--- |
 
 | spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
-| spring.application.name | 应用名 |  |
+| logging.path | 日志路径 |  |
+| rpc.bolt.port | bolt 端口 | 22000 |
+| rpc.bolt.io.thread.count | bolt 的 io 线程数 |  |
+| rpc.bolt.executor.thread.count | bolt 的业务线程最大值 | 200 |
+| rpc.bolt.accepts.count | bolt 能够支持的最大长连接数 | 100000 |
+| rpc.rest.hostname | rest 的 hostname |  |
+| rpc.rest.port | rest 端口 | 8341 |
+| rpc.rest.io.thread.count | rest 的 io 线程数 | cpu 核数 * 2 |
+| rpc.rest.executor.thread.count | rest 的业务线程数 | 200 |
+| rpc.rest.max.request.size | rest 的最大 byte 请求长度 | 500 |
+| rpc.rest.telnet | rest 是否支持 telnet | true |
+| sofa.rpc.rest.daemon | rest 是否支持 daemon | true |
+| rpc.dubbo.port | dubbo 的端口 | 20880 |
+| rpc.dubbo.io.thread.count | dubbo 的 io 线程数 | cpu 核数 + 1 |
+| rpc.dubbo.executor.thread.count | dubbo 的业务线程数| 100 |
+| rpc.dubbo.accepts.count | dubbo能够支持的最大长连接数 | 0，表示不限制 |
+
+
 
 ## Filter配置
 SOFA-RPC 对请求与响应的过滤链处理方式是通过多个过滤器 Filter 来进行具体的拦截处理，该部分可由用户自定义 Filter 扩展。目前支持 bolt 协议。在 SOFABoot 环境中可以方便的进行 Filter 的配置。首先自定义一个 Filter ，需要继承 `com.alipay.sofa.rpc.filter.Filter` 。
