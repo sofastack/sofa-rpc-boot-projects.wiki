@@ -9,7 +9,11 @@
     <sofa:binding.bolt/>
 </sofa:service>
 ```
-如上，声明了一个服务实现 helloSyncServiceImpl 。通过 sofa:service 元素将该服务发布，其中 ref 属性表示发布的服务实例， interface 属性表示该服务的接口。而 sofa:binding.bolt 元素表示该服务会提供 bolt 协议调用通道。服务发布会将该服务实例注册到对应协议的 server 上，并发布该服务的元数据信息到注册中心。一个服务也可以通过多种协议进行发布，如下：
+如上，声明了一个服务实现 helloSyncServiceImpl 。通过 sofa:service 元素将该服务发布，其中 ref 属性表示发布的服务实例， interface 属性表示该服务的接口。而 sofa:binding.bolt 元素表示该服务会提供 bolt 协议调用通道。
+
+服务发布会将该服务实例注册到对应协议的 server 上，并发布该服务的元数据信息到注册中心。
+
+一个服务也可以通过多种协议进行发布，如下：
 ```xml
 <sofa:service ref="helloSyncServiceImpl" interface="com.alipay.sofa.rpc.samples.invoke.HelloSyncService">
     <sofa:binding.bolt/>
@@ -17,6 +21,7 @@
     <sofa:binding.dubbo/>
 </sofa:service>
 ```
+
 ## 服务引用
 在 XML 中配置如下，就能够引用 SOFARPC 服务：
 ```xml
@@ -25,7 +30,11 @@
 </sofa:reference>
 ```
 如上通过 sofa:reference 元素引用了一个服务，其中 id 属性表示该服务引用在 Spring 上下文中的唯一标识， interface 表示该服务的接口。 
- sofa:binding.bolt 表示该服务引用调用时使用的协议为 bolt 。应用在启动时， SOFABoot RPC Starter 会为每一个服务引用生成一个远程调用的代理，如下通过 id 进行使用：
+ sofa:binding.bolt 表示该服务引用调用时使用的协议为 bolt 。
+
+应用在启动时， SOFABoot RPC Starter 会为每一个服务引用生成一个远程调用的代理。
+
+如下通过 id 获取到服务引用进行使用：
 ```java
 HelloSyncService helloSyncServiceReference = (HelloSyncService) applicationContext
             .getBean("helloSyncServiceReference");
@@ -50,7 +59,9 @@ String result = helloSyncServiceReference.saySync("sync");
 文档上述部分都是使用的同步调用方式， SOFARPC 还提供了另外的调用方式，在 SOFABoot 环境中使用其它调用方式如下：
 
 ### Future方式
-Future 方式下，客户端发起调用后不会等待服务端的结果，继续执行后面的业务逻辑。目前支持 bolt 协议。服务端返回的结果会被 SOFARPC 缓存，当客户端需要结果的时候，需要主动获取。使用 Future 方式需要在服务引用的时候通过 sofa:global-attrs 元素的 type 属性声明调用方式为 future 。这样使用该服务引用发起调用时就是使用的 Future 方式了。
+Future 方式下，客户端发起调用后不会等待服务端的结果，继续执行后面的业务逻辑。服务端返回的结果会被 SOFARPC 缓存，当客户端需要结果的时候，需要主动获取。目前支持 bolt 协议。
+
+使用 Future 方式需要在服务引用的时候通过 sofa:global-attrs 元素的 type 属性声明调用方式为 future 。这样使用该服务引用发起调用时就是使用的 Future 方式了。
 ```xml
 <sofa:reference id="helloFutureServiceReference" interface="com.alipay.sofa.rpc.samples.invoke.HelloFutureService">
     <sofa:binding.bolt>
@@ -65,13 +76,15 @@ Future 方式下，客户端发起调用后不会等待服务端的结果，继�
 String result = (String)SofaResponseFuture.getResponse(0,true);
 ```
 * 获取原生Futrue
-该种方式会获取 jdk 原生的 Future ，参数表示是否清除线程上下文中的结果。结果放在了该 Future 中，获取方式就是 jdk 的 Future 获取方式了。
+该种方式会获取 jdk 原生的 Future ，参数表示是否清除线程上下文中的结果。结果放在了该 Future 中，获取结果的方式就是 jdk 的 Future 获取方式了。
 ```java
 Future future = SofaResponseFuture.getFuture(true);
 ```
 
 ### 回调方式
-回调方式下，客户端提前设置一个回调实现类，在发起调用后不会等待结果。目前支持 bolt 协议。 SOFA-RPC 在获取到服务端的接口后会自动执行该回调实现。客户端回调类需要实现 com.alipay.sofa.rpc.core.invoke.SofaResponseCallback 接口。使用回调方式需要在服务引用的时候通过 sofa:global-attrs 元素的 type 属性声明调用方式为 callback ，再通过 callback-ref 声明回调的实现类。这样使用该服务引用发起调用时就是使用的回调方式了，并在结果返回时由 SOFARPC 自动执行该回调类。
+回调方式下，客户端提前设置一个回调实现类，在发起调用后不会等待结果。 SOFA-RPC 在获取到服务端的接口后会自动执行该回调实现。目前支持 bolt 协议。
+
+客户端回调类需要实现 `com.alipay.sofa.rpc.core.invoke.SofaResponseCallback` 接口。使用回调方式需要在服务引用的时候通过 sofa:global-attrs 元素的 type 属性声明调用方式为 callback ，再通过 callback-ref 声明回调的实现类。这样使用该服务引用发起调用时就是使用的回调方式了，并在结果返回时由 SOFARPC 自动执行该回调类。
 ```xml
 <bean id="callbackImpl" class="com.alipay.sofa.rpc.samples.invoke.CallbackImpl"/>
 <sofa:reference id="helloCallbackServiceReference" interface="com.alipay.sofa.rpc.samples.invoke.HelloCallbackService">
@@ -82,7 +95,9 @@ Future future = SofaResponseFuture.getFuture(true);
 ```
 
 ### 单向方式
-在单向方式下，客户端发送请求后不会等待服务端返回的结果，并且会忽略服务端的处理结果。目前支持 bolt 协议。使用单向方式需要在服务引用的时候通过 sofa:global-attrs 元素的 type 属性声明调用方式为 oneway ，这样使用该服务引用发起调用时就是使用的单向方式了。
+在单向方式下，客户端发送请求后不会等待服务端返回的结果，并且会忽略服务端的处理结果。目前支持 bolt 协议。
+
+使用单向方式需要在服务引用的时候通过 sofa:global-attrs 元素的 type 属性声明调用方式为 oneway ，这样使用该服务引用发起调用时就是使用的单向方式了。
 ```xml
 <sofa:reference id="helloOneWayServiceReference" interface="com.alipay.sofa.rpc.samples.invoke.HelloOneWayService">
     <sofa:binding.bolt>
@@ -129,6 +144,7 @@ System.out.println(result.getType());
 System.out.println(result.getField("name"));
 System.out.println(result.getField("value"));
 ```
+
 * 泛化调用示例。
 泛化调用还有其它的 API ,但是都和上文中的类似。下面给出一个示例演示泛化调用的其它 API 。
 ```java
@@ -178,13 +194,14 @@ public class ConsumerClass {
       // 2.4 进行调用，参数类型是数组类型
       String[] result = (String[]) proxy.$genericInvoke("hello", new String[]{new String[0].getClass().getName()}, new Object[]{ new String[]{"args"} });
 ```
+
 ## 注册中心选择
 SOFABoot RPC Starter 为用户提供多种注册中心选择和方便的配置。目前 bolt ， rest ， dubbo 都支持 Zookeeper 作为注册中心。另外 bolt ， rest 支持本地文件系统作为注册中心，该种模式一般用于测试。
 
 * Zookeeper 模式
 使用 Zookeeper 作为服务注册中心只需要在 application.properties 中如下配置即可：
 ```
-rpc.registry.address=zookeeper://127.0.0.1:2181
+rpc.registry.protocol=zookeeper://127.0.0.1:2181
 ```
 SOFABoot RPC 也提供一个缓存文件，当 Zookeeper 不可用时，使用该缓存文件进行服务发现。配置该缓存文件的方式如下：
 ```
@@ -206,7 +223,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 
 ### XML 配置
 * 调用超时时间
-如下是设置超时时间的方式，单位为ms。服务端和客户端都可以设置。如果调用超过了这个时间则会抛出异常。以客户端的超时时间设置优先。默认客户端为3000，服务端无。目前对 bolt ， rest ， dubbo生效。
+如下是设置超时时间的方式，单位为ms。如果调用超过了这个时间则会抛出异常。服务端和客户端都可以设置，以客户端的超时时间设置优先。默认客户端为3000，服务端无。目前对 bolt ， rest ， dubbo生效。
 ```xml
 <sofa:binding.bolt>
     <sofa:global-attrs timeout="3000"/>
@@ -214,14 +231,14 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 获取地址等待时间
-如下是设置获取地址等待时间，单位为ms。客户端设置。在启动时如果服务引用方等待超过了这个时间则不会再等待地址，会继续启动。默认为-1，表示会一直等待到地址为止。目前对 bolt ， rest ， dubbo生效。
+如下是设置获取地址等待时间，单位为ms。在启动时如果服务引用方等待超过了这个时间则不会再等待地址，会继续启动。客户端设置，默认为-1，表示会一直等待到地址为止。目前对 bolt ， rest 生效。
 ```xml
 <sofa:binding.bolt>
     <sofa:global-attrs address-wait-time="30000"/>
 </sofa:binding.bolt>
 
 * 建立连接超时时间
-如下是设置建立连接超时时间，单位为 ms 。客户端设置。在建立连接时如果耗时超过了这个时间则会抛出异常。默认为 5000 。目前对 bolt ， rest ， dubbo 生效。
+如下是设置建立连接超时时间，单位为 ms 。在建立连接时如果耗时超过了这个时间则会抛出异常。客户端设，默认为 5000 。目前对 bolt ， rest 生效。
 ```xml
 <sofa:binding.bolt>
     <sofa:global-attrs connect.timeout="30000"
@@ -229,7 +246,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 权重
-如下是设置权重。服务端设置。客户端在发起调用时，如果采用的算法是随机调用，则会根据该权重来进行随机。默认为 100 。目前对 bolt生效。
+如下是设置权重。客户端在发起调用时，如果采用的算法是随机调用，则会根据该权重来进行随机。服务端设置，默认为 100 。目前对 bolt生效。
 ```xml
 <sofa:binding.bolt>
     <sofa:global-attrs weight="200"/>
@@ -237,7 +254,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 方法级别配值
-如下， sofa:method 元素是方法级别的配置。 name 属性指定了方法的名字。方法级别的配置优先级比服务级别的更高。支持调用超时时间，调用方式，回调类的设置。方法级别的配置与服务级别的配置所生效的协议一样。
+如下， sofa:method 元素是方法级别的配置。 方法级别的配置优先级比服务级别的更高。name 属性指定了方法的名字。支持调用超时时间，调用方式，回调类的设置。方法级别的配置与服务级别的配置所生效的协议一样。
 ```xml
 <sofa:binding.bolt>
     <sofa:method name="sayHi" timeout="3000" type="sync" callback-ref="xxx"/>
@@ -270,10 +287,10 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 | rpc.dubbo.executor.thread.count | dubbo 的业务线程数| 100 |
 | rpc.dubbo.accepts.count | dubbo能够支持的最大长连接数 | 0，表示不限制 |
 
-
-
 ## Filter配置
-SOFA-RPC 对请求与响应的过滤链处理方式是通过多个过滤器 Filter 来进行具体的拦截处理，该部分可由用户自定义 Filter 扩展。目前支持 bolt 协议。在 SOFABoot 环境中可以方便的进行 Filter 的配置。首先自定义一个 Filter ，需要继承 `com.alipay.sofa.rpc.filter.Filter` 。
+SOFA-RPC 对请求与响应的过滤链处理方式是通过多个过滤器 Filter 来进行具体的拦截处理，该部分可由用户自定义 Filter 扩展。目前支持 bolt 协议。
+
+在 SOFABoot 环境中可以方便的进行 Filter 的配置。首先自定义一个 Filter ，需要继承 `com.alipay.sofa.rpc.filter.Filter` 。
 ```java
 public class SampleFilter extends Filter {
     @Override
@@ -309,8 +326,9 @@ public class SampleFilter extends Filter {
 ```
 
 ## 自定义线程池
-SOFARPC 支持自定义业务线程池。可以为指定服务设置一个独立的业务线程池，和 SOFARPC 自身的业务线程池是隔离的。多个服务可以共用一个独立的线程池。目前支持 bolt 协议。在 SOFABoot 环境中可以如下为一个服务设置一个自定义线程池。
+SOFARPC 支持自定义业务线程池。可以为指定服务设置一个独立的业务线程池，和 SOFARPC 自身的业务线程池是隔离的。多个服务可以共用一个独立的线程池。目前支持 bolt 协议。
 
+在 SOFABoot 环境中可以如下为一个服务设置一个自定义线程池。
 * 声明自定义线程池
 如下声明一个自定义线程池，class必须为 `com.alipay.sofa.rpc.server.UserThreadPool`，这是 SOFARPC 提供的类， `init-method="init"` 也必须声明以进行初始化。
 ```xml
@@ -335,7 +353,9 @@ SOFARPC 支持自定义业务线程池。可以为指定服务设置一个独立
 ```
 
 ## 预热权重
-SOFA RPC 提供了预热权重功能让客户端机器能够根据服务端的相应权重进行流量的分发。目前支持 bolt 协议。在 SOFABoot 中，如下配置通过 sofa:global-attrs 的 warm-up-time 属性即可为该服务设置预热时间， warm-up-weight 属性为该服务设置预热期间权重， weight 属性为该服务设置预热完后的权重，客户端机器能够自动解析这些参数并进行按权重进行流量分发。
+SOFA RPC 提供了预热权重功能让客户端机器能够根据服务端的相应权重进行流量的分发。目前支持 bolt 协议。
+
+在 SOFABoot 中，如下配置通过 sofa:global-attrs 的 warm-up-time 属性即可为该服务设置预热时间， warm-up-weight 属性为该服务设置预热期间权重， weight 属性为该服务设置预热完后的权重。客户端机器能够自动解析这些参数并进行按权重进行流量分发。
 ```java
 <sofa:reference id="sampleRestFacadeReferenceBolt" interface="com.alipay.sofa.endpoint.facade.SampleFacade">
     <sofa:binding.bolt>
@@ -346,7 +366,9 @@ SOFA RPC 提供了预热权重功能让客户端机器能够根据服务端的�
 如上，该服务的预热期为10s，在预热期内权重为10，预热期结束后的正常权重为100。如果该服务一共发布在两个机器A,B上，A机器正处于预热期内，并使用上述配置，B已经完成预热，正常权重为200。那么客户端在调用的时候，此时流量分发的比重为10：200，A机器预热结束后，流量分发比重为100：200。
 
 ## 自动故障剔除
-自动故障剔除会自动监控 RPC 调用的情况，对故障节点进行权重降级，并在节点恢复健康时进行权重恢复。目前支持 bolt 协议。在 SOFABoot 中，只需要配置自动故障剔除的参数到 application.properties 即可。可以不完全配置，只配置自己关心的参数，其余参数会取默认值。需要注意的是 rpc.aft.regulation.effective 是该功能的全局开关，如果关闭则该功能不会运行，其他参数也都不生效。
+自动故障剔除会自动监控 RPC 调用的情况，对故障节点进行权重降级，并在节点恢复健康时进行权重恢复。目前支持 bolt 协议。
+
+在 SOFABoot 中，只需要配置自动故障剔除的参数到 application.properties 即可。可以不完全配置，只配置自己关心的参数，其余参数会取默认值。需要注意的是 rpc.aft.regulation.effective 是该功能的全局开关，如果关闭则该功能不会运行，其他参数也都不生效。
 
 * 自动故障剔除的配置参数意义
 
