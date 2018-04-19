@@ -20,7 +20,7 @@
 <parent>
     <groupId>com.alipay.sofa</groupId>
     <artifactId>sofaboot-dependencies</artifactId>
-    <version>2.3.0</version>
+    <version>2.3.1</version>
 </parent>
 ```
 4. 配置 application.properties 。
