@@ -201,21 +201,20 @@ SOFABoot RPC Starter 为用户提供多种注册中心选择和方便的配置�
 * Zookeeper 模式
 使用 Zookeeper 作为服务注册中心只需要在 application.properties 中如下配置即可：
 ```
-rpc.registry.protocol=zookeeper://127.0.0.1:2181
+com.alipay.sofa.rpc.registry.address=zookeeper://127.0.0.1:2181
 ```
 SOFABoot RPC 也提供一个缓存文件，当 Zookeeper 不可用时，使用该缓存文件进行服务发现。配置该缓存文件的方式如下：
 ```
-rpc.registry.protocol=zookeeper://xxx:2181?file=/home/admin/registry
+com.alipay.sofa.rpc.registry.address=zookeeper://xxx:2181?file=/home/admin/registry
 ```
 如上 file 参数的值 `/home/admin/registry` 就是缓存文件。
 
 * local 模式
 使用本地文件作为服务注册中心在 application.properties 中如下配置即可：
 ```
-rpc.registry.protocol=local
-rpc.registry.file.path=/home/admin/registry
+com.alipay.sofa.rpc.registry.address=local:/home/admin/registry
 ```
-`rpc.registry.protocol` 声明了注册中心的模式，`rpc.registry.file.path`声明了使用的文件地址。这两个配置下一个版本会合为前一个。
+其中 `/home/admin/registry` 就是使用的本地文件的目录。
 
 ## 参数设置
 SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前可以分为两个部分，一部分是如端口，注册中心地址等配置，这类配置在 
@@ -270,21 +269,21 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 | :--- | :--- | :--- |
 | spring.application.name | 应用名 |  |
 | logging.path | 日志路径 |  |
-| rpc.bolt.port | bolt 端口 | 22000 |
-| rpc.bolt.io.thread.count | bolt 的 io 线程数 |  |
-| rpc.bolt.executor.thread.count | bolt 的业务线程最大值 | 200 |
-| rpc.bolt.accepts.count | bolt 能够支持的最大长连接数 | 100000 |
-| rpc.rest.hostname | rest 的 hostname |  |
-| rpc.rest.port | rest 端口 | 8341 |
-| rpc.rest.io.thread.count | rest 的 io 线程数 | cpu 核数 * 2 |
-| rpc.rest.executor.thread.count | rest 的业务线程数 | 200 |
-| rpc.rest.max.request.size | rest 的最大 byte 请求长度 | 500 |
-| rpc.rest.telnet | rest 是否支持 telnet | true |
-| sofa.rpc.rest.daemon | rest 是否支持 daemon | true |
-| rpc.dubbo.port | dubbo 的端口 | 20880 |
-| rpc.dubbo.io.thread.count | dubbo 的 io 线程数 | cpu 核数 + 1 |
-| rpc.dubbo.executor.thread.count | dubbo 的业务线程数| 100 |
-| rpc.dubbo.accepts.count | dubbo能够支持的最大长连接数 | 0，表示不限制 |
+| com.alipay.sofa.rpc.bolt.port | bolt 端口 | 22000 |
+| com.alipay.sofa.rpc.bolt.io.thread.count | bolt 的 io 线程数 |  |
+| com.alipay.sofa.rpc.bolt.executor.thread.count | bolt 的业务线程最大值 | 200 |
+| com.alipay.sofa.rpc.bolt.accepts.count | bolt 能够支持的最大长连接数 | 100000 |
+| com.alipay.sofa.rpc.rest.hostname | rest 的 hostname |  |
+| com.alipay.sofa.rpc.rest.port | rest 端口 | 8341 |
+| com.alipay.sofa.rpc.rest.io.thread.count | rest 的 io 线程数 | cpu 核数 * 2 |
+| com.alipay.sofa.rpc.rest.executor.thread.count | rest 的业务线程数 | 200 |
+| com.alipay.sofa.rpc.rest.max.request.size | rest 的最大 byte 请求长度 | 1024 * 1024 * 10 |
+| com.alipay.sofa.rpc.rest.telnet | rest 是否支持 telnet | true |
+| com.alipay.sofa.rpc.rest.daemon | rest 是否支持 daemon | true |
+| com.alipay.sofa.rpc.dubbo.port | dubbo 的端口 | 20880 |
+| com.alipay.sofa.rpc.dubbo.io.thread.count | dubbo 的 io 线程数 | cpu 核数 + 1 |
+| com.alipay.sofa.rpc.dubbo.executor.thread.count | dubbo 的业务线程数| 100 |
+| com.alipay.sofa.rpc.dubbo.accepts.count | dubbo能够支持的最大长连接数 | 0，表示不限制 |
 
 ## Filter配置
 SOFA-RPC 对请求与响应的过滤链处理方式是通过多个过滤器 Filter 来进行具体的拦截处理，该部分可由用户自定义 Filter 扩展。目前支持 bolt 协议。
@@ -373,27 +372,27 @@ SOFA RPC 提供了预热权重功能让客户端机器能够根据服务端的�
 
 | 属性 | 描述 | 默认值 |
 | :--- | :--- | :--- |
-|rpc.aft.time.window | 时间窗口大小：对统计信息计算的周期。 | 10s |
-|rpc.aft.least.window.count | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
-|rpc.aft.least.window.exception.rate.multiple | 时间窗口内异常率与服务平均异常率的降级比值：在对统计信息进行计算的时候，会计算出该服务所有有效调用ip的平均异常率，如果某个ip的异常率大于等于了这个最低比值，则会被降级。 | 6倍 |
-|rpc.aft.weight.degrade.rate | 降级比率：地址在进行权重降级时的降级比率。 | 1/20 |
-|rpc.aft.weight.recover.rate | 恢复比率：地址在进行权重恢复时的恢复比率。 | 2倍 |
-|rpc.aft.degrade.effective | 降级开关：如果应用打开了这个开关，则会对符合降级的地址进行降级，否则只会进行日志打印。 | false(关闭) |
-|rpc.aft.degrade.least.weight | 降级最小权重：地址权重被降级后的值如果小于这个最小权重，则会以该最小权重作为降级后的值。 | 0 |
-|rpc.aft.degrade.max.ip.count | 降级的最大ip数：同一个服务被降级的ip数不能超过该值。 | 2 |
-|rpc.aft.regulation.effective | 全局开关：如果应用打开了这个开关，则会开启整个单点故障自动剔除摘除功能，否则完全不进入该功能的逻辑。 | false(关闭) |
+|com.alipay.sofa.rpc.aft.time.window | 时间窗口大小：对统计信息计算的周期。 | 10s |
+|com.alipay.sofa.rpc.aft.least.window.count | 时间窗口内最少调用数：只有在时间窗口内达到了该最低值的数据才会被加入到计算和调控中。 | 10次 |
+|com.alipay.sofa.rpc.aft.least.window.exception.rate.multiple | 时间窗口内异常率与服务平均异常率的降级比值：在对统计信息进行计算的时候，会计算出该服务所有有效调用ip的平均异常率，如果某个ip的异常率大于等于了这个最低比值，则会被降级。 | 6倍 |
+|com.alipay.sofa.rpc.aft.weight.degrade.rate | 降级比率：地址在进行权重降级时的降级比率。 | 1/20 |
+|com.alipay.sofa.rpc.aft.weight.recover.rate | 恢复比率：地址在进行权重恢复时的恢复比率。 | 2倍 |
+|com.alipay.sofa.rpc.aft.degrade.effective | 降级开关：如果应用打开了这个开关，则会对符合降级的地址进行降级，否则只会进行日志打印。 | false(关闭) |
+|com.alipay.sofa.rpc.aft.degrade.least.weight | 降级最小权重：地址权重被降级后的值如果小于这个最小权重，则会以该最小权重作为降级后的值。 | 0 |
+|com.alipay.sofa.rpc.aft.degrade.max.ip.count | 降级的最大ip数：同一个服务被降级的ip数不能超过该值。 | 2 |
+|com.alipay.sofa.rpc.aft.regulation.effective | 全局开关：如果应用打开了这个开关，则会开启整个单点故障自动剔除摘除功能，否则完全不进入该功能的逻辑。 | false(关闭) |
 
 * 示例
 ```
-rpc.aft.time.window=20
-rpc.aft.least.window.count=30
-rpc.aft.least.window.exception.rate.multiple=6
-rpc.aft.weight.degrade.rate=0.5
-rpc.aft.weight.recover.rate=1.2
-rpc.aft.degrade.effective=ture
-rpc.aft.degrade.least.weight=1
-rpc.aft.degrade.max.ip.count=2
-rpc.aft.regulation.effective=true
+com.alipay.sofa.rpc.aft.time.window=20
+com.alipay.sofa.rpc.aft.least.window.count=30
+com.alipay.sofa.rpc.aft.least.window.exception.rate.multiple=6
+com.alipay.sofa.rpc.aft.weight.degrade.rate=0.5
+com.alipay.sofa.rpc.aft.weight.recover.rate=1.2
+com.alipay.sofa.rpc.aft.degrade.effective=ture
+com.alipay.sofa.rpc.aft.degrade.least.weight=1
+com.alipay.sofa.rpc.aft.degrade.max.ip.count=2
+com.alipay.sofa.rpc.aft.regulation.effective=true
 ```
 如上配置，打开了自动故障剔除功能和降级开关，当节点出现故障时会被进行权重降级，在恢复时会被进行权重恢复。每隔 20s 进行一次节点健康状态的度量，20s 内调用次数超过 30 次的节点才被作为计算数据，如果单个节点的异常率超过了所有节点的平均异常率的 6 倍则对该节点进行权重降级，降级的比率为 0.5 。权重最小降级到 1 。如果单个节点的异常率低于了平均异常率的 6 倍则对该节点进行权重恢复，恢复的比率为1.2 。单个服务最多降级 
  2 个ip。
