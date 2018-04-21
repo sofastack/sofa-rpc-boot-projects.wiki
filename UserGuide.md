@@ -235,6 +235,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 <sofa:binding.bolt>
     <sofa:global-attrs address-wait-time="30000"/>
 </sofa:binding.bolt>
+```
 
 * 建立连接超时时间
 如下是设置建立连接超时时间，单位为 ms 。在建立连接时如果耗时超过了这个时间则会抛出异常。客户端设，默认为 5000 。目前对 bolt ， rest 生效。
@@ -310,7 +311,7 @@ public class SampleFilter extends Filter {
 ```xml
 <bean id="sampleFilter" class="com.alipay.sofa.rpc.samples.filter.SampleFilter"/>
 
-<sofa:rpc-global-filter ref="com.alipay.sofa.rpc.samples.filter.SampleFilter"/>
+<sofa:rpc-global-filter ref="sampleFilter"/>
 ```  
 2.服务生效方式。通过 sofa:global-attrs 元素的 filter 属性为该服务声明一个 Filter ，该Filter只对该服务生效。
 ```xml
