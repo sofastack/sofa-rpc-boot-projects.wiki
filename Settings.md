@@ -40,6 +40,57 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 </sofa:binding.bolt>
 ```
 
+* lazy 连接
+
+默认情况下客户端在注册中心推送地址到客户端时就立即建立好连接，这个过程通常是在第一次调用之前进行的。如果设置服务引用的属性 lazy 为 true ，客户端在第一次调用时才和所要调用的远程地址建立连接。
+
+如下设置 lazy 连接方式，将 lazy 属性设为 true 。目前支持 bolt 和 dubbo 协议。
+```xml
+<sofa:reference id="lazyServiceReferenceBolt" interface="com.alipay.sofa.rpc.samples.lazy.LazyService">
+    <sofa:binding.bolt>
+        <sofa:global-attrs lazy="true"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
+
+* check 属性
+
+默认情况下客户端在启动时，服务引用不要求存在可用的地址和连接。如果设置服务引用的属性 check 为 true，客户端在启动时，服务引用会检查是否存在对应的地址和连接，如果不存在会抛出异常。
+
+如下设置 check 连接方式，将 check 属性设为 true 。目前支持 bolt 和 dubbo 协议。
+```xml
+<sofa:reference id="checkServiceReferenceBolt" interface="com.alipay.sofa.rpc.samples.check.CheckService">
+        <sofa:binding.bolt>
+            <sofa:global-attrs check="true"/>
+        </sofa:binding.bolt>
+    </sofa:reference>
+```
+
+* 重试次数
+
+重试次数，即在第一次调用失败后重试的最大次数，如果重试成功则不再继续重试。
+
+如下设置调用次数，利用 retries 属性指定重试次数。目前支持 bolt 和 dubbo 协议。
+```xml
+<sofa:reference id="retriesServiceReferenceBolt" interface="com.alipay.sofa.rpc.samples.retries.RetriesService">
+    <sofa:binding.bolt>
+        <sofa:global-attrs retries="2"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
+
+* 负载均衡
+如下选择负载均衡的方式，利用 loadBalancer 属性指定调用时候使用的负载均衡策略。
+
+目前支持 random ， localPref ， roundRobin ， consistentHash ， weightRoundRobin 五种负载均衡策略，具体可见 [SOFARPC 使用文档相关介绍](https://github.com/alipay/sofa-rpc/wiki/Load-Balance)。支持bolt协议。
+```xml
+<sofa:reference id="loadBalancerServiceReference" interface="com.alipay.sofa.rpc.samples.loadBalancer.LoadBalancerService">
+    <sofa:binding.bolt>
+        <sofa:global-attrs loadBalancer="random"/>
+    </sofa:binding.bolt>
+</sofa:reference>
+```
+
 * 方法级别配置
 
 如下， sofa:method 元素是方法级别的配置。 方法级别的配置优先级比服务级别的更高。name 属性指定了方法的名字。支持调用超时时间，调用方式，回调类的设置。方法级别的配置与服务级别的配置所生效的协议一样。
