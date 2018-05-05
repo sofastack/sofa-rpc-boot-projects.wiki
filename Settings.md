@@ -80,6 +80,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 负载均衡
+
 如下选择负载均衡的方式，利用 loadBalancer 属性指定调用时候使用的负载均衡策略。
 
 目前支持 random ， localPref ， roundRobin ， consistentHash ， weightRoundRobin 五种负载均衡策略，具体可见 [SOFARPC 负载均衡相关介绍](https://github.com/alipay/sofa-rpc/wiki/Load-Balance)。目前支持bolt协议。
