@@ -5,6 +5,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 
 ### XML 配置
 * 调用超时时间
+
 如下是设置超时时间的方式，单位为ms。如果调用超过了这个时间则会抛出异常。服务端和客户端都可以设置，以客户端的超时时间设置优先。默认客户端为3000，服务端无。目前对 bolt ， rest ， dubbo生效。
 ```xml
 <sofa:binding.bolt>
@@ -13,6 +14,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 获取地址等待时间
+
 如下是设置获取地址等待时间，单位为ms。在启动时如果服务引用方等待超过了这个时间则不会再等待地址，会继续启动。客户端设置，默认为-1，表示会一直等待到地址为止。目前对 bolt ， rest 生效。
 ```xml
 <sofa:binding.bolt>
@@ -21,6 +23,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 建立连接超时时间
+
 如下是设置建立连接超时时间，单位为 ms 。在建立连接时如果耗时超过了这个时间则会抛出异常。客户端设，默认为 5000 。目前对 bolt ， rest 生效。
 ```xml
 <sofa:binding.bolt>
@@ -29,6 +32,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 权重
+
 如下是设置权重。客户端在发起调用时，如果采用的算法是随机调用，则会根据该权重来进行随机。服务端设置，默认为 100 。目前对 bolt生效。
 ```xml
 <sofa:binding.bolt>
@@ -37,6 +41,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 方法级别配值
+
 如下， sofa:method 元素是方法级别的配置。 方法级别的配置优先级比服务级别的更高。name 属性指定了方法的名字。支持调用超时时间，调用方式，回调类的设置。方法级别的配置与服务级别的配置所生效的协议一样。
 ```xml
 <sofa:binding.bolt>
@@ -45,6 +50,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 ```
 
 * 其它设置
+
 其它配置还包括 filter ， thread-pool-ref ,  warm-up-weight , warm-up-time , callback-ref , type ,  generic-interface 等和具体功能相关，已在本文档其它部分有讲解。
 
 ### application.properties 配置
