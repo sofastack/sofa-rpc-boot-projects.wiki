@@ -60,10 +60,10 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 如下设置 check 连接方式，将 check 属性设为 true 。目前支持 bolt 和 dubbo 协议。
 ```xml
 <sofa:reference id="checkServiceReferenceBolt" interface="com.alipay.sofa.rpc.samples.check.CheckService">
-        <sofa:binding.bolt>
-            <sofa:global-attrs check="true"/>
-        </sofa:binding.bolt>
-    </sofa:reference>
+    <sofa:binding.bolt>
+        <sofa:global-attrs check="true"/>
+    </sofa:binding.bolt>
+</sofa:reference>
 ```
 
 * 重试次数
@@ -82,7 +82,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 * 负载均衡
 如下选择负载均衡的方式，利用 loadBalancer 属性指定调用时候使用的负载均衡策略。
 
-目前支持 random ， localPref ， roundRobin ， consistentHash ， weightRoundRobin 五种负载均衡策略，具体可见 [SOFARPC 使用文档相关介绍](https://github.com/alipay/sofa-rpc/wiki/Load-Balance)。支持bolt协议。
+目前支持 random ， localPref ， roundRobin ， consistentHash ， weightRoundRobin 五种负载均衡策略，具体可见 [SOFARPC 负载均衡相关介绍](https://github.com/alipay/sofa-rpc/wiki/Load-Balance)。目前支持bolt协议。
 ```xml
 <sofa:reference id="loadBalancerServiceReference" interface="com.alipay.sofa.rpc.samples.loadBalancer.LoadBalancerService">
     <sofa:binding.bolt>
