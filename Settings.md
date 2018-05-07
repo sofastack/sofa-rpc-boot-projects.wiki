@@ -111,6 +111,7 @@ SOFABoot RPC Starter 提供了方便的参数设置方式。这些参数目前�
 | :--- | :--- | :--- |
 | spring.application.name | 应用名 |  |
 | logging.path | 日志路径 |  |
+| logging.level.com.alipay.sofa.rpc.boot | 日志级别 | |
 | com.alipay.sofa.rpc.bolt.port | bolt 端口 | 22000 |
 | com.alipay.sofa.rpc.bolt.io.thread.count | bolt 的 io 线程数 |  |
 | com.alipay.sofa.rpc.bolt.executor.thread.count | bolt 的业务线程最大值 | 200 |
