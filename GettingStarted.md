@@ -52,3 +52,56 @@ spring.application.name=AppName
 ## 定义服务接口与实现
 ```java
 public interface HelloSyncService {
+
+    String saySync(String string);
+}
+```
+```java
+public class HelloSyncServiceImpl implements HelloSyncService {
+
+    @Override
+    public String saySync(String string) {
+        return string;
+    }
+}
+```
+## 服务端发布服务
+在 xml 文件中编写如下配置。Spring 上下文在刷新时，SOFABoot 就将该服务实现注册到了服务器上，以 bolt 协议与客户端进行通信地址，并将地址等元数据发布到了注册中心(这里默认使用的本地文件作为注册中心)。
+```xml
+<bean id="helloSyncServiceImpl" class="com.alipay.sofa.rpc.samples.invoke.HelloSyncServiceImpl"/>
+<sofa:service ref="helloSyncServiceImpl" interface="com.alipay.sofa.rpc.samples.invoke.HelloSyncService">
+    <sofa:binding.bolt/>
+</sofa:service>
+```
+
+## 客户端引用服务
+在 xml 文件中编写如下配置。Spring 上下文刷新时，SOFABoot 会生成一个RPC的代理 bean，即 personReferenceBolt 。这样就可以直接在代码中使用该 bean 进行远程调用了。
+
+```xml
+<sofa:reference id="helloSyncServiceReference" interface="com.alipay.sofa.rpc.samples.invoke.HelloSyncService">
+    <sofa:binding.bolt/>
+</sofa:reference>
+```
+## 运行
+在 SpringBoot 的启动类中编码如下。其中利用 ImportResource 将上述的xml文件加载。
+```java
+@ImportResource({ "classpath*:rpc-sofa-boot-starter-samples.xml" })
+@org.springframework.boot.autoconfigure.SpringBootApplication
+public class SofaBootRpcSamplesApplication {
+    public static void main(String[] args) {
+          SpringApplication springApplication = new SpringApplication(SofaBootRpcSamplesApplication.class);
+          ApplicationContext applicationContext = springApplication.run(args);          
+
+          HelloSyncService helloSyncServiceReference = (HelloSyncService) applicationContext
+            .getBean("helloSyncServiceReference");
+
+          System.out.println(helloSyncServiceReference.saySync("sync"));
+    }
+}
+```
+打印结果如下：
+
+```
+sync
+```
+以上就完成了一次服务发布和服务应用。
