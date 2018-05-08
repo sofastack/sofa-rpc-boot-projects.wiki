@@ -104,4 +104,4 @@ public class SofaBootRpcSamplesApplication {
 ```
 sync
 ```
-以上就完成了一次服务发布和服务应用。
+以上就完成了一次服务发布和服务引用。
