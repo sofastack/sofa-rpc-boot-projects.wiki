@@ -11,7 +11,10 @@ SOFABoot RPC 也提供一个缓存文件，当 Zookeeper 不可用时，使用�
 ```
 com.alipay.sofa.rpc.registry.address=zookeeper://xxx:2181?file=/home/admin/registry
 ```
-如上 file 参数的值 `/home/admin/registry` 就是缓存文件。
+如上 file 参数的值 `/home/admin/registry` 就是缓存文件。如果不显式配置缓存文件地址，那么 SOFABoot RPC 会提供一个默认的缓存文件地址：
+```
+System.getProperty("user.home") + "/localFileRegistry/localRegistry.reg";
+```
 
 * local 模式
 使用本地文件作为服务注册中心在 application.properties 中如下配置即可：
