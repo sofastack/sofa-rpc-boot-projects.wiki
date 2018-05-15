@@ -2,7 +2,8 @@
 
 SOFABoot RPC Starter 为用户提供多种注册中心选择和方便的配置。目前 bolt ， rest ， dubbo 都支持 Zookeeper 作为注册中心。另外 bolt ， rest 支持本地文件系统作为注册中心，该种模式一般用于测试。
 
-* Zookeeper 模式
+### Zookeeper
+
 使用 Zookeeper 作为服务注册中心只需要在 application.properties 中如下配置即可：
 ```
 com.alipay.sofa.rpc.registry.address=zookeeper://127.0.0.1:2181
@@ -16,7 +17,8 @@ com.alipay.sofa.rpc.registry.address=zookeeper://xxx:2181?file=/home/admin/regis
 System.getProperty("user.home") + "/localFileRegistry/localRegistry.reg";
 ```
 
-* local 模式
+### 本地文件
+
 使用本地文件作为服务注册中心在 application.properties 中如下配置即可：
 ```
 com.alipay.sofa.rpc.registry.address=local:/home/admin/registry
