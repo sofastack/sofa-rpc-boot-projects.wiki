@@ -3,7 +3,7 @@
 SOFA RPC 提供了预热权重功能让客户端机器能够根据服务端的相应权重进行流量的分发。目前支持 bolt 协议。
 
 在 SOFABoot 中，如下配置通过 sofa:global-attrs 的 warm-up-time 属性即可为该服务设置预热时间， warm-up-weight 属性为该服务设置预热期间权重， weight 属性为该服务设置预热完后的权重。客户端机器能够自动解析这些参数并进行按权重进行流量分发。
-```java
+```xml
 <sofa:reference id="sampleRestFacadeReferenceBolt" interface="com.alipay.sofa.endpoint.facade.SampleFacade">
     <sofa:binding.bolt>
          <sofa:global-attrs warm-up-time="10000" warm-up-weight="10" weight="100"/>
